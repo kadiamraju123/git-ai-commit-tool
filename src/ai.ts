@@ -1,20 +1,17 @@
-import OpenAI from "openai";
-import dotenv from "dotenv";
-
-dotenv.config();
-
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 export async function generateCommitMessage(diff: string) {
-  const response = await client.chat.completions.create({
-    model: "gpt-4o-mini",
-    messages: [
-      { role: "system", content: "Write a short git commit message." },
-      { role: "user", content: diff }
-    ],
-  });
-
-  return response.choices[0].message.content;
+  if (diff.includes("fix") || diff.includes("error")) {
+    return "fix: resolve bug in code";
+  } 
+  else if (diff.includes("add") || diff.includes("+")) {
+    return "feat: add new functionality";
+  } 
+  else if (diff.includes("readme") || diff.includes("doc")) {
+    return "docs: update documentation";
+  } 
+  else if (diff.includes("refactor")) {
+    return "refactor: improve code structure";
+  } 
+  else {
+    return "chore: update project files";
+  }
 }
