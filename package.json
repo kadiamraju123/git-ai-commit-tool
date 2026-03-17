@@ -1,0 +1,20 @@
+{
+  "name": "git-ai-commit",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "bin": {
+    "git-ai-commit": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "commander": "^11.0.0",
+    "dotenv": "^16.0.0",
+    "openai": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}
