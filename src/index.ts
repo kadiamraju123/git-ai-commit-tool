@@ -22,7 +22,8 @@ program
 
     console.log("\nSuggested:", message);
 
-    process.stdout.write("Commit? (y/n): ");
+    commitChanges(message || "update");
+    console.log("Committed automatically!");
 
     process.stdin.once("data", (data) => {
       if (data.toString().trim() === "y") {
